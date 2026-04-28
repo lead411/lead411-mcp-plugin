@@ -1,0 +1,18 @@
+{
+  "name": "lead411-plugin-marketplace",
+  "owner": {
+    "name": "Lead411",
+    "url": "https://www.lead411.com/"
+  },
+  "metadata": {
+    "description": "Official Lead411 plugin for Claude"
+  },
+  "plugins": [
+    {
+      "name": "lead411",
+      "description": "Search contacts and companies, enrich accounts, unlock contact details, and push records to CRM — one-click Lead411 MCP integration for Claude Code and Cowork.",
+      "source": "./",
+      "homepage": "https://www.lead411.com/"
+    }
+  ]
+}
