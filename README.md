@@ -8,7 +8,6 @@ Use Lead411's B2B contact and company intelligence directly inside Claude. Searc
 
 - [Claude Code](https://claude.ai/code) (CLI, desktop app, or IDE extension)
 - A [Lead411 account](https://www.lead411.com) (free trial or paid plan)
-- Node.js 18+ (for `mcp-remote`)
 
 ---
 
@@ -153,10 +152,33 @@ Lead411 supports direct CRM sync with platforms including Salesforce, HubSpot, P
 
 ---
 
+## Local development & testing
+
+Test the plugin locally without installing it from a marketplace:
+
+```bash
+claude --plugin-dir ./lead411-mcp-plugin
+```
+
+Then try any skill:
+```
+/lead411:search VP of Sales in Austin
+/lead411:get-company stripe.com
+```
+
+Run `/reload-plugins` inside Claude Code to pick up changes without restarting.
+
+To test multiple plugins at once:
+```bash
+claude --plugin-dir ./lead411-mcp-plugin --plugin-dir ./other-plugin
+```
+
+---
+
 ## Troubleshooting
 
-**OAuth prompt doesn't appear**
-Make sure `mcp-remote` is installed: `npm install -g mcp-remote`
+**OAuth prompt doesn't appear on first use**
+Start a new Cowork session after installing the plugin and run any `/lead411:` skill — the OAuth screen should appear automatically.
 
 **"No CRM configured" error on push**
 Run `/lead411:configure-crm` and follow the setup instructions to connect your CRM in Lead411 Settings.
@@ -171,4 +193,4 @@ Check that your Lead411 account has an active plan and that the MCP server is re
 - [Lead411 website](https://www.lead411.com)
 - [Lead411 API docs](https://www.lead411.com/api)
 - [Claude Code docs](https://docs.anthropic.com/claude-code)
-- [mcp-remote on npm](https://www.npmjs.com/package/mcp-remote)
+- [Claude Plugin docs](https://code.claude.com/docs/en/plugins)
