@@ -7,7 +7,15 @@ argument-hint: [keywords, title, industry, location, company name/domain, or fil
 
 # Lead411 Search
 
-Help the user find targeted contacts or companies from Lead411 using their search criteria.
+The user's search criteria is provided via "$ARGUMENTS". Parse it into structured filters and find matching contacts or companies from Lead411.
+
+## Examples
+
+- `/lead411:search VP of Sales at SaaS companies in California`
+- `/lead411:search CTOs in Los Angeles with email only`
+- `/lead411:search Head of Engineering at fintech startups 200-500 employees`
+- `/lead411:search marketing directors using HubSpot direct dial only`
+- `/lead411:search acme.com contacts`
 
 ## Behavior
 
