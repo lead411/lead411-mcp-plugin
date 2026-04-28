@@ -7,7 +7,14 @@ argument-hint: [company name, domain, LinkedIn URL, or company ID]
 
 # Lead411 Get Company
 
-Retrieve an enriched company profile with optional deep-dive datasets.
+The company to look up is provided via "$ARGUMENTS". Retrieve an enriched company profile with optional deep-dive datasets.
+
+## Examples
+
+- `/lead411:get-company salesforce.com`
+- `/lead411:get-company Acme Corp`
+- `/lead411:get-company linkedin.com/company/hubspot`
+- `/lead411:get-company stripe.com tech stack and recent news`
 
 ## Behavior
 

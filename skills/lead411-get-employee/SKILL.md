@@ -7,7 +7,14 @@ argument-hint: [employee name, email, LinkedIn URL, employee ID, or company ID]
 
 # Lead411 Get Employee
 
-Retrieve an enriched employee profile or list contacts at a company.
+The person or company to look up is provided via "$ARGUMENTS". Retrieve an enriched employee profile or list contacts at a company.
+
+## Examples
+
+- `/lead411:get-employee Jane Smith at Acme Corp`
+- `/lead411:get-employee jane@acme.com`
+- `/lead411:get-employee employees at salesforce.com`
+- `/lead411:get-employee John Doe LinkedIn linkedin.com/in/johndoe`
 
 ## Behavior
 
