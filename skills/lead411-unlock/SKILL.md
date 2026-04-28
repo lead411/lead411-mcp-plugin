@@ -7,7 +7,13 @@ argument-hint: [employee name or employee ID from prior search]
 
 # Lead411 Unlock
 
-Reveal gated contact details (direct phone, work email) for a specific contact. Consumes 1 unlock credit per record.
+The contact to unlock is provided via "$ARGUMENTS". Reveal gated contact details (direct phone, work email) for a specific contact. Consumes 1 unlock credit per record.
+
+## Examples
+
+- `/lead411:unlock Jane Smith at Acme Corp`
+- `/lead411:unlock top 3 results`
+- `/lead411:unlock employee_id 987654`
 
 ## Behavior
 

@@ -7,7 +7,13 @@ argument-hint: [CSV file, list of domains/URLs, or company names to enrich]
 
 # Lead411 Enrich Companies
 
-Batch enrich a list of companies with Lead411 firmographic and signal data.
+The company list to enrich is provided via "$ARGUMENTS" or as an uploaded file. Batch enrich a list of companies with Lead411 firmographic and signal data.
+
+## Examples
+
+- `/lead411:enrich acme.com, stripe.com, hubspot.com`
+- `/lead411:enrich [paste CSV content]`
+- `/lead411:enrich companies from the list above`
 
 ## Behavior
 

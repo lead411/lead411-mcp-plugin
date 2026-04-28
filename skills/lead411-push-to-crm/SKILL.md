@@ -7,7 +7,14 @@ argument-hint: [contact or company names, IDs, or "all results" from prior searc
 
 # Lead411 Push to CRM
 
-Sync selected contacts or companies into the user's configured CRM.
+The records to push are specified via "$ARGUMENTS". Sync selected contacts or companies into the user's configured CRM.
+
+## Examples
+
+- `/lead411:push-to-crm all results`
+- `/lead411:push-to-crm Jane Smith and John Doe`
+- `/lead411:push-to-crm top 5 contacts to Salesforce`
+- `/lead411:push-to-crm acme.com to HubSpot`
 
 ## Behavior
 

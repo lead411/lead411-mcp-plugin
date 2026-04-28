@@ -7,7 +7,14 @@ argument-hint: [CRM name e.g. HubSpot or Salesforce, or "check current" / "what'
 
 # Lead411 Configure CRM
 
-Help the user understand, set up, or review their Lead411 CRM integration.
+The CRM action or query is provided via "$ARGUMENTS". Help the user understand, set up, or review their Lead411 CRM integration.
+
+## Examples
+
+- `/lead411:configure-crm`
+- `/lead411:configure-crm what CRMs are supported`
+- `/lead411:configure-crm check current`
+- `/lead411:configure-crm HubSpot`
 
 ## Behavior
 
