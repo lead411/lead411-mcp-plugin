@@ -6,7 +6,7 @@
     "name": "Lead411",
     "url": "https://www.lead411.com/"
   },
-  "repository": "https://github.com/lead411/lead411-claude-plugin",
+  "repository": "https://github.com/lead411/lead411-mcp-plugin",
   "homepage": "https://www.lead411.com/",
   "license": "MIT",
   "keywords": ["lead411", "sales", "prospecting", "b2b", "leads", "contacts", "enrichment", "crm", "mcp"]
