@@ -6,57 +6,43 @@ Use Lead411's B2B contact and company intelligence directly inside Claude. Searc
 
 ## Requirements
 
-- [Claude Code](https://claude.ai/code) (CLI, desktop app, or IDE extension)
+- Claude Desktop, claude.ai, or [Claude Code](https://claude.ai/code) (CLI or IDE extension)
 - A [Lead411 account](https://www.lead411.com) (free trial or paid plan)
+
+The plugin connects to the Lead411 MCP server at `https://mcp.lead411.com/mcp` and signs you in with your **Lead411 email and password (OAuth)**. No API keys to copy.
 
 ---
 
 ## Installation
 
-### 1. Install the plugin
+### Claude Code
 
-In your terminal, from this directory:
+1. Add the Lead411 marketplace and install the plugin (inside Claude Code):
 
-```bash
-claude mcp add --config mcp.json
-```
+   ```
+   /plugin marketplace add lead411/lead411-mcp-plugin
+   /plugin install lead411@lead411-plugin-marketplace
+   ```
 
-Or manually add the MCP server to your Claude Code config (`~/.claude/claude_desktop_config.json` or project `.claude/settings.json`):
+2. Sign in to Lead411:
 
-```json
-{
-  "mcpServers": {
-    "lead411": {
-      "command": "npx",
-      "args": [
-        "mcp-remote",
-        "https://mcp.lead411.com/mcp",
-        "--allow-http",
-        "--header",
-        "X-MCP-UI-MODE: ui"
-      ]
-    }
-  }
-}
-```
+   ```
+   /mcp
+   ```
 
-### 2. Connect your Lead411 account (OAuth)
+   Select **lead411** → **Authenticate**. Your browser opens the Lead411 login page; sign in and you are sent back to Claude Code. You can also sign in from your terminal with `claude mcp login lead411`.
 
-The first time you use a Lead411 skill, `mcp-remote` will open your browser and prompt you to authorize Claude to access your Lead411 account. This is a one-time OAuth step — your token is stored locally and refreshed automatically.
+3. Try a skill, for example `/lead411:search VP of Sales in Austin`.
 
-No API keys to copy. No connector browser required.
+Your session is stored securely and refreshed automatically. To sign out, use **Clear authentication** in `/mcp` or run `claude mcp logout lead411`.
 
-### 3. Copy the skills
+### Claude Desktop and claude.ai
 
-Place the `.claude/skills/` directory from this repo into your project or home Claude config directory:
+1. Install the plugin from the Lead411 marketplace, or add the connector yourself: **Settings → Connectors → Add custom connector** with URL `https://mcp.lead411.com/mcp`, and choose the option that **requires sign-in (OAuth)**. Leave client ID and client secret empty.
+2. Click **Connect**. The Lead411 login page opens; sign in with your Lead411 email and password.
+3. After a successful sign-in you are redirected back to Claude and the connector shows as connected.
 
-```bash
-# For project-level (affects only this project)
-cp -r .claude/ /your/project/.claude/
-
-# For global use across all projects
-cp -r .claude/ ~/.claude/
-```
+If you see *"Lead411 MCP is set up as not requiring sign-in, but the server asked for sign-in (status 401)"*, see [Troubleshooting](#troubleshooting).
 
 ---
 
@@ -177,14 +163,23 @@ claude --plugin-dir ./lead411-mcp-plugin --plugin-dir ./other-plugin
 
 ## Troubleshooting
 
-**OAuth prompt doesn't appear on first use**
-Start a new Cowork session after installing the plugin and run any `/lead411:` skill — the OAuth screen should appear automatically.
+**"Lead411 MCP is set up as not requiring sign-in, but the server asked for sign-in (status 401)"**
+The connector was registered without sign-in, and that choice can't be edited. Remove the Lead411 connector (or uninstall the plugin), then add it again with URL `https://mcp.lead411.com/mcp` and the **sign-in (OAuth)** option, and click **Connect**.
+
+**Claude Code shows lead411 as "needs authentication"**
+Run `/mcp`, select **lead411**, and choose **Authenticate** (or run `claude mcp login lead411`). If the browser redirect fails after you sign in, paste the full callback URL from the browser address bar into the prompt Claude Code shows.
+
+**A skill reports an authentication error or expired session**
+Reconnect Lead411: `/mcp` → **lead411** → **Authenticate** in Claude Code, or **Settings → Connectors → Lead411 → Connect** in Claude Desktop / claude.ai. Never paste your password into the chat.
+
+**Sign-in page shows an error**
+Check your Lead411 email and password and that your Lead411 account is active, then try **Connect** again.
 
 **"No CRM configured" error on push**
 Run `/lead411:configure-crm` and follow the setup instructions to connect your CRM in Lead411 Settings.
 
 **Tool calls return no results**
-Check that your Lead411 account has an active plan and that the MCP server is reachable: `curl https://mcp.lead411.com/mcp`
+Check that your Lead411 account has an active plan and that the MCP server is reachable: `curl -i -X POST https://mcp.lead411.com/mcp` should return `401` with a `WWW-Authenticate` header (that means the server is up and asking for sign-in).
 
 ---
 
