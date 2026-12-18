@@ -2,6 +2,16 @@
 
 All notable changes to the Lead411 Claude Plugin are documented here.
 
+## [1.1.0] - 2026-12-18
+
+### Fixed
+- Connector now declares Lead411 OAuth scopes (`lead411.mcp.read lead411.mcp.write`) in `.mcp.json`, so clients treat it as a sign-in connector
+- Installation guide rewritten for the native HTTP connector with Lead411 OAuth; removed outdated `mcp-remote`, `claude mcp add --config`, and `cp -r .claude/` steps
+- Skills now direct the user to reconnect Lead411 on authentication errors instead of attempting a login in chat
+
+### Added
+- Troubleshooting for the "set up as not requiring sign-in … (status 401)" connector error, expired sessions, and Claude Code sign-in
+
 ## [1.0.0] - 2026-04-29
 
 ### Added
