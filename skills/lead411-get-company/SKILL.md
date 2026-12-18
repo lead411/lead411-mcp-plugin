@@ -1,8 +1,8 @@
 ---
 name: lead411-get-company
-description: "Get a full company profile including firmographics, tech stack, recent news, and job postings. Use when the user wants to understand account fit, look up a company by name, domain, or LinkedIn URL, or research a target account before outreach."
+description: Get a full company profile including firmographics, tech stack, recent news, and job postings. Use when the user wants to understand account fit, look up a company by name, domain, or LinkedIn URL, or research a target account before outreach.
 user-invocable: true
-argument-hint: [company name, domain, LinkedIn URL, or company ID]
+argument-hint: company name, domain, LinkedIn URL, or company ID
 ---
 
 # Lead411 Get Company

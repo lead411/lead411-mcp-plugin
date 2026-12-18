@@ -1,8 +1,8 @@
 ---
 name: lead411-configure-crm
-description: "Set up or review Lead411 CRM integration. Use when the user wants to see which CRMs are supported, check what CRM is currently connected, or troubleshoot CRM sync issues before pushing records."
+description: Set up or review Lead411 CRM integration. Use when the user wants to see which CRMs are supported, check what CRM is currently connected, or troubleshoot CRM sync issues before pushing records.
 user-invocable: true
-argument-hint: [CRM name e.g. HubSpot or Salesforce, or "check current" / "what's connected"]
+argument-hint: CRM name e.g. HubSpot or Salesforce, or check current / what's connected
 ---
 
 # Lead411 Configure CRM

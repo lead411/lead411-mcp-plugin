@@ -1,8 +1,8 @@
 ---
 name: lead411-enrich
-description: "Batch enrich a list of companies from a CSV, pasted list, or URL list with Lead411 firmographic and signal data. Use when the user has multiple company domains or names to enrich at once rather than one at a time."
+description: Batch enrich a list of companies from a CSV, pasted list, or URL list with Lead411 firmographic and signal data. Use when the user has multiple company domains or names to enrich at once rather than one at a time.
 user-invocable: true
-argument-hint: [CSV file, list of domains/URLs, or company names to enrich]
+argument-hint: CSV file, list of domains/URLs, or company names to enrich
 ---
 
 # Lead411 Enrich Companies

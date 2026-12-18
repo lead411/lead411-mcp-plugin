@@ -5,3 +5,6 @@ Thumbs.db
 
 # Plugin build artifact — regenerate with build script
 *.plugin
+
+# Local Claude settings (not part of the published plugin)
+.claude/settings.local.json

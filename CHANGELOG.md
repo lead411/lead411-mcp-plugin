@@ -2,6 +2,13 @@
 
 All notable changes to the Lead411 Claude Plugin are documented here.
 
+## [1.1.3] - 2026-12-18
+
+### Fixed
+- Directory validation: removed the packaged `.plugin` archive and local Claude settings file from the repository
+- Skill frontmatter normalized to plain `key: value` lines (no bracket lists or quoted values), so Claude Code and the directory read it the same way
+- CHANGELOG no longer references image file paths
+
 ## [1.1.2] - 2026-12-18
 
 ### Changed
@@ -12,7 +19,7 @@ All notable changes to the Lead411 Claude Plugin are documented here.
 ## [1.1.1] - 2026-12-18
 
 ### Added
-- Plugin icon (`.claude-plugin/icon.png`, 512×512 PNG)
+- Plugin icon (512×512 PNG)
 - Privacy policy URL (`privacyPolicyUrl`) pointing to https://www.lead411.com/privacy-policy/
 
 ## [1.1.0] - 2026-12-18
