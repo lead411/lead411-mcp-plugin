@@ -2,6 +2,13 @@
 
 All notable changes to the Lead411 Claude Plugin are documented here.
 
+## [1.1.2] - 2026-12-18
+
+### Changed
+- README: quick start, "Verify the connection" and "Updating the plugin" sections
+- README: local testing uses a real path placeholder (`/path/to/lead411_claude_plugin`) instead of a non-existent folder name
+- README: troubleshooting for stale plugin versions
+
 ## [1.1.1] - 2026-12-18
 
 ### Added

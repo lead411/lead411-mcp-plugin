@@ -11,6 +11,12 @@ Use Lead411's B2B contact and company intelligence directly inside Claude. Searc
 
 The plugin connects to the Lead411 MCP server at `https://mcp.lead411.com/mcp` and signs you in with your **Lead411 email and password (OAuth)**. No API keys to copy.
 
+**Quick start**
+
+1. Install the plugin (Claude Code) or add the connector (Claude Desktop / claude.ai), as described below.
+2. Sign in to Lead411 once. Your password is entered only on Lead411's login page; the plugin never sees it.
+3. Run `/lead411:search VP of Sales in Austin`.
+
 ---
 
 ## Installation
@@ -35,6 +41,17 @@ The plugin connects to the Lead411 MCP server at `https://mcp.lead411.com/mcp` a
 3. Try a skill, for example `/lead411:search VP of Sales in Austin`.
 
 Your session is stored securely and refreshed automatically. To sign out, use **Clear authentication** in `/mcp` or run `claude mcp logout lead411`.
+
+### Verify the connection
+
+- In `/mcp`, **lead411** should show as connected (not "Needs authentication").
+- Run `/lead411:configure-crm`. It only reads your CRM settings, so it's a safe first check.
+- Then try a search: `/lead411:search VP of Sales in Austin`. Searches and CRM checks don't use credits.
+
+### Updating the plugin
+
+- Claude Code: `/plugin marketplace update lead411-plugin-marketplace`, then run `/reload-plugins` (or restart Claude Code).
+- Check the installed version in `/plugin`. It should be `1.1.2` or newer.
 
 ### Claude Desktop and claude.ai
 
@@ -140,10 +157,10 @@ Lead411 supports direct CRM sync with platforms including Salesforce, HubSpot, P
 
 ## Local development & testing
 
-Test the plugin locally without installing it from a marketplace:
+Test the plugin locally from a clone of this repository, without installing it from the marketplace. Replace the path with the folder where you cloned it:
 
 ```bash
-claude --plugin-dir ./lead411-mcp-plugin
+claude --plugin-dir /path/to/lead411_claude_plugin
 ```
 
 Then try any skill:
@@ -156,12 +173,15 @@ Run `/reload-plugins` inside Claude Code to pick up changes without restarting.
 
 To test multiple plugins at once:
 ```bash
-claude --plugin-dir ./lead411-mcp-plugin --plugin-dir ./other-plugin
+claude --plugin-dir /path/to/lead411_claude_plugin --plugin-dir /path/to/other-plugin
 ```
 
 ---
 
 ## Troubleshooting
+
+**Skill runs but the Lead411 connector shows an old version or old behaviour**
+Run `/plugin marketplace update lead411-plugin-marketplace`, then `/reload-plugins`. If it still shows the old version, reinstall with `/plugin uninstall lead411` and `/plugin install lead411@lead411-plugin-marketplace`, then sign in again with `/mcp`.
 
 **"Lead411 MCP is set up as not requiring sign-in, but the server asked for sign-in (status 401)"**
 The connector was registered without sign-in, and that choice can't be edited. Remove the Lead411 connector (or uninstall the plugin), then add it again with URL `https://mcp.lead411.com/mcp` and the **sign-in (OAuth)** option, and click **Connect**.
