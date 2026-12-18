@@ -65,3 +65,4 @@ After output:
 - Never fabricate employee_id, company_id, email, or phone
 - Do not call `get_employee_information` when the user's intent is to unlock gated details — use `/lead411:unlock` for that
 - If required input is missing, ask before calling the tool
+- If a Lead411 tool returns an authentication error (401, "Authentication required", or an invalid/expired token), stop and ask the user to reconnect Lead411: in Claude Code run `/mcp` → `lead411` → Authenticate (or `claude mcp login lead411`); in Claude Desktop or claude.ai open Settings → Connectors → Lead411 → Connect. Never call login tools or ask for a password or API key in chat

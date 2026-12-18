@@ -78,3 +78,4 @@ Suggest next steps:
 - Single-company tool only — never loop for batch lookups
 - Do not fabricate company_id, revenue, or headcount
 - If identifier is missing, ask the user before calling
+- If a Lead411 tool returns an authentication error (401, "Authentication required", or an invalid/expired token), stop and ask the user to reconnect Lead411: in Claude Code run `/mcp` → `lead411` → Authenticate (or `claude mcp login lead411`); in Claude Desktop or claude.ai open Settings → Connectors → Lead411 → Connect. Never call login tools or ask for a password or API key in chat
