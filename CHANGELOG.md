@@ -2,6 +2,12 @@
 
 All notable changes to the Lead411 Claude Plugin are documented here.
 
+## [1.1.1] - 2026-12-18
+
+### Added
+- Plugin icon (`.claude-plugin/icon.png`, 512×512 PNG)
+- Privacy policy URL (`privacyPolicyUrl`) pointing to https://www.lead411.com/privacy-policy/
+
 ## [1.1.0] - 2026-12-18
 
 ### Fixed
