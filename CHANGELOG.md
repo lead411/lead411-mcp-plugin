@@ -2,6 +2,11 @@
 
 All notable changes to the Lead411 Claude Plugin are documented here.
 
+## [1.1.4] - 2026-12-18
+
+### Added
+- README: added Data Sources, Legal Basis & Opt-Out section detailing Lead411's B2B contact data sources, legal basis (GDPR legitimate interests / applicable privacy laws), and opt-out/removal channels (`https://www.lead411.com/your-privacy-choices` and `support@lead411.io`)
+
 ## [1.1.3] - 2026-12-18
 
 ### Fixed

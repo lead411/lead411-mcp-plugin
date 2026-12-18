@@ -203,6 +203,18 @@ Check that your Lead411 account has an active plan and that the MCP server is re
 
 ---
 
+## Data Sources, Legal Basis & Opt-Out
+
+Lead411 provides B2B company and business contact intelligence through this plugin:
+
+- **Data sources:** Business contact and company profiles are compiled from publicly available business information (such as corporate websites, press releases, and public business filings), user-submitted information, and licensed third-party data providers and service partners.
+- **Legal basis:** Lead411 processes business contact data on the basis of **legitimate interests** (including EU/UK GDPR Article 6(1)(f), where those interests are not overridden by the individual's rights), contractual necessity, and compliance with applicable data protection laws (including GDPR and U.S. state privacy laws such as CCPA/CPRA).
+- **Opt-out & removal:** Any listed individual may opt out, object to processing, or request deletion of their business contact details at any time using the Lead411 privacy request form at [https://www.lead411.com/your-privacy-choices](https://www.lead411.com/your-privacy-choices) or by emailing **support@lead411.io**.
+
+For full details, see the [Lead411 Privacy Policy](https://www.lead411.com/privacy-policy/).
+
+---
+
 ## Resources
 
 - [Lead411 website](https://www.lead411.com)
