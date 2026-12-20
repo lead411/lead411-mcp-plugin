@@ -18,7 +18,7 @@ The company to look up is provided in the user's request. Retrieve an enriched c
 ## Behavior
 
 **Primary call:**
-Always start with get_company_info. It accepts:
+Start with get_company_info for a full company profile, or use get_company for a quick company enrichment lookup. It accepts:
 - company_id (from prior search)
 - the company domain
 
@@ -73,3 +73,6 @@ Suggest next steps:
 - Single-company tool only — never loop for batch lookups
 - Do not fabricate company_id, revenue, or headcount
 - If identifier is missing, ask the user before calling
+- Only call tools that appear in the available tool list
+- Get a separate explicit confirmation from the user before any paid action (such as unlocking a contact) or write action (such as pushing to CRM or changing suppression lists)
+- If a Lead411 tool returns an authentication error (401, Authentication required, or an invalid or expired session), stop and ask the user to reconnect the Lead411 connector from their AI client's connector list. Do not try to sign in through the chat, and do not ask the user for account details in the chat

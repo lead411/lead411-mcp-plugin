@@ -17,7 +17,8 @@ The person or company to look up is provided in the user's request. Retrieve an 
 ## Behavior
 
 **Tool selection:**
-- User provides a name, email, or employee ID → call get_employee_information
+- User provides a name, email, or employee ID for a full profile → call get_employee_information
+- User wants a quick person enrichment lookup → call get_employee
 - User wants all employees/contacts at a company and has a company_id → call get_company_employees
 - Both can be combined: get employee list first, then profile a specific person
 
@@ -60,3 +61,6 @@ After output:
 - Never fabricate employee_id, company_id, email, or phone
 - Do not call get_employee_information when the user's intent is to unlock gated details — use Lead411 unlock for that
 - If required input is missing, ask before calling the tool
+- Only call tools that appear in the available tool list
+- Get a separate explicit confirmation from the user before any paid action (such as unlocking a contact) or write action (such as pushing to CRM or changing suppression lists)
+- If a Lead411 tool returns an authentication error (401, Authentication required, or an invalid or expired session), stop and ask the user to reconnect the Lead411 connector from their AI client's connector list. Do not try to sign in through the chat, and do not ask the user for account details in the chat

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.14 - 2026-12-20
+
+- Removed the non-existent search_employees_query reference from the search skill and added filter helper guidance
+- Added quick enrichment tool guidance to the employee and company skills
+- Added tool-list, confirmation, and reconnect guidance across all seven skills
+
 ## 1.1.13 - 2026-12-20
 
 - Skill text rewritten in plain language

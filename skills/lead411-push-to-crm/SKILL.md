@@ -66,7 +66,9 @@ For any failures, list the affected records and likely reason.
 - Offer to push additional records if the user has more results in context
 
 ## Constraints
-- Never push without explicit user confirmation
+- Never push without a separate explicit confirmation from the user for each CRM write action
 - Never fabricate employee_id, company_id, or crm_value
 - Call get_configured_crm at most once per conversation unless user asks to refresh CRM status
 - If CRM is not configured, direct user to Lead411 configure-crm
+- Only call tools that appear in the available tool list
+- If a Lead411 tool returns an authentication error (401, Authentication required, or an invalid or expired session), stop and ask the user to reconnect the Lead411 connector from their AI client's connector list. Do not try to sign in through the chat, and do not ask the user for account details in the chat

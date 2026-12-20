@@ -56,4 +56,6 @@ If a CRM is connected, suggest the next action:
 - This skill reads CRM config — it does not create or modify CRM connections (that happens in the user's Lead411 account)
 - Do not fabricate CRM names or connection status
 - Reuse get_configured_crm results within the same conversation — do not call repeatedly
+- Only call tools that appear in the available tool list
+- Get a separate explicit confirmation from the user before any paid action (such as unlocking a contact) or write action (such as pushing to CRM or changing suppression lists)
 - If a Lead411 tool returns an authentication error (401, Authentication required, or an invalid or expired session), stop and ask the user to reconnect the Lead411 connector from their AI client's connector list. Do not try to sign in through the chat, and do not ask the user for account details in the chat

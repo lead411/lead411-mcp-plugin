@@ -26,7 +26,7 @@ The user's search criteria is provided in the user's request. Parse it into stru
 
 **Tool selection:**
 - Use search_employee_or_company_data as the primary tool — it supports the full filter set (industry, location, revenue, employee size, technology, news signals, hiring signals, company domain/CSV).
-- Use search_employees_query when the user provides a structured programmatic filter dictionary or when follow-up refinements need isolated filter control.
+- Resolve filter values with the helper tools before searching instead of guessing: search_title_data for job titles, search_location_options for locations, search_technology_data for technologies, search_news_category_data for news categories, get_search_sortby_options for sort options, and the industry keyword helper tool from the tool list for industries.
 
 **Filter mapping from user input:**
 | User says | Parameter |
@@ -90,3 +90,6 @@ After the tool response, only add:
 - Never fabricate IDs, emails, or contact data
 - Do not manually filter results in chat — always re-call the tool with updated filters
 - If required filters are ambiguous, ask the user before calling the tool
+- Only call tools that appear in the available tool list
+- Get a separate explicit confirmation from the user before any paid action (such as unlocking a contact) or write action (such as pushing to CRM or changing suppression lists)
+- If a Lead411 tool returns an authentication error (401, Authentication required, or an invalid or expired session), stop and ask the user to reconnect the Lead411 connector from their AI client's connector list. Do not try to sign in through the chat, and do not ask the user for account details in the chat

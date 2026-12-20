@@ -54,3 +54,6 @@ After enrichment:
 - Never fabricate enrichment data
 - If no company identifiers are provided, ask the user to share the list before calling the tool
 - For filter-based company discovery from a CSV, direct the user to Lead411 search instead
+- Only call tools that appear in the available tool list
+- Get a separate explicit confirmation from the user before any paid action (such as unlocking a contact) or write action (such as pushing to CRM or changing suppression lists)
+- If a Lead411 tool returns an authentication error (401, Authentication required, or an invalid or expired session), stop and ask the user to reconnect the Lead411 connector from their AI client's connector list. Do not try to sign in through the chat, and do not ask the user for account details in the chat

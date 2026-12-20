@@ -56,5 +56,7 @@ After unlock:
 
 ## Constraints
 - Never fabricate employee_id — if not resolvable from context, ask the user
-- Never call this tool without user confirmation (credit consumption)
+- Never call this tool without a separate explicit confirmation from the user for each paid unlock call (credit consumption)
 - Use get_employee_information (not this tool) when the user only wants profile details without unlocking
+- Only call tools that appear in the available tool list
+- If a Lead411 tool returns an authentication error (401, Authentication required, or an invalid or expired session), stop and ask the user to reconnect the Lead411 connector from their AI client's connector list. Do not try to sign in through the chat, and do not ask the user for account details in the chat
