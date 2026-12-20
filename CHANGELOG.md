@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.15 - 2026-12-20
+
+- Richer `plugin.json` metadata with example prompts, support URL, and terms of use URL
+- Expanded `README.md` with example prompts, skills table, and Claude connection steps
+- Upgraded all seven skills with structured output templates, worked examples, and progressive disclosure via `references/filter-mapping.md`
+
 ## 1.1.14 - 2026-12-20
 
 - Removed the non-existent search_employees_query reference from the search skill and added filter helper guidance

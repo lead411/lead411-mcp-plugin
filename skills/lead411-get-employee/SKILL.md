@@ -11,56 +11,60 @@ The person or company to look up is provided in the user's request. Retrieve an 
 
 ## Examples
 
-- Lead411 get-employee Jane Smith at Acme Corp
-- Lead411 get-employee employees at Salesforce
+- `Lead411 get-employee Jane Smith at Acme Corp`
+- `Lead411 get-employee employees at Salesforce`
+- `Lead411 get-employee quick enrich jane.smith@acme.example`
 
 ## Behavior
 
 **Tool selection:**
-- User provides a name, email, or employee ID for a full profile → call get_employee_information
-- User wants a quick person enrichment lookup → call get_employee
-- User wants all employees/contacts at a company and has a company_id → call get_company_employees
-- Both can be combined: get employee list first, then profile a specific person
+- Full person profile by name, email, or `employee_id` → `get_employee_information`
+- Quick person enrichment lookup → `get_employee`
+- All employees/contacts at a company with `company_id` → `get_company_employees`
+- Both can be combined: list company employees first, then profile a specific person.
 
 **Parameter mapping:**
 | User provides | Parameter |
 |---|---|
-| Employee name | name |
-| Email address | email |
-| Employee ID (from prior search) | employee_id |
-| Company ID (from prior search or get_company_info) | use get_company_employees with company_id |
+| Employee name | `name` |
+| Email address | `email` |
+| Employee ID (from prior search) | `employee_id` |
+| Company ID (from prior search or `get_company_info`) | `company_id` with `get_company_employees` |
 
 **ID resolution:**
-- If employee_id or company_id is visible in prior search results or conversation context, use it directly — do NOT re-run a search just to obtain an ID that is already available.
+- If `employee_id` or `company_id` is visible in prior search results or conversation context, use it directly — do **not** re-run a search just to obtain an ID that is already available.
 - If no identifier is available, ask the user for the name, email, or company before calling.
 
-**Pagination for company employees:**
-- Default to page 1; increment page for subsequent requests.
+**Pagination:** Default to `page: 1`; increment `page` for subsequent requests.
 
-## Output format
+## Output Format
 
-**Single employee profile — present as a structured card:**
+**Single employee profile:**
+```text
 Name:        [Full name]
 Title:       [Job title]
 Seniority:   [Level]
 Department:  [Function]
 Company:     [Employer]
 Location:    [City, State, Country]
-Email:       [Work email — if available, else note "locked — use Lead411 unlock"]
-Phone:       [Direct dial — if available, else note "locked — use Lead411 unlock"]
+LinkedIn:    [Profile URL if returned by tool, else omit]
+Email:       [Work email — if available, else "locked — use lead411-unlock"]
+Phone:       [Direct dial — if available, else "locked — use lead411-unlock"]
+```
 
-**Company employee list — present as a table:**
-Name | Title | Seniority | Department | Email Available | Phone Available
+**Company employee list:**
+| Name | Title | Seniority | Department | Email Available | Phone Available |
+|---|---|---|---|---|---|
 
 After output:
-1. If contact details are locked, suggest Lead411 unlock to reveal them (note: consumes 1 credit)
-2. Suggest Lead411 push-to-crm if the user looks ready to act on this contact
-3. Offer to fetch the company profile via Lead411 get-company if company context would help
+1. If contact details are locked, suggest `lead411-unlock` to reveal them (consumes 1 credit per contact)
+2. Suggest `lead411-push-to-crm` if the user is ready to act on this contact
+3. Offer `lead411-get-company` if company context would help
 
 ## Constraints
-- Never fabricate employee_id, company_id, email, or phone
-- Do not call get_employee_information when the user's intent is to unlock gated details — use Lead411 unlock for that
+- Never fabricate `employee_id`, `company_id`, email, phone, or LinkedIn URLs
+- Do not call `get_employee_information` when the user's intent is to unlock gated details — use `lead411-unlock`
 - If required input is missing, ask before calling the tool
 - Only call tools that appear in the available tool list
 - Get a separate explicit confirmation from the user before any paid action (such as unlocking a contact) or write action (such as pushing to CRM or changing suppression lists)
-- If a Lead411 tool returns an authentication error (401, Authentication required, or an invalid or expired session), stop and ask the user to reconnect the Lead411 connector from their AI client's connector list. Do not try to sign in through the chat, and do not ask the user for account details in the chat
+- If a Lead411 tool returns an authentication error (`401`, `Authentication required`, or an invalid/expired session), stop and ask the user to reconnect the Lead411 connector from their AI client's connector list. Do not try to sign in through the chat, and do not ask the user for account details in the chat

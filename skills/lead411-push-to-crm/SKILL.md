@@ -11,45 +11,42 @@ The records to push are specified in the user's request. Sync selected contacts 
 
 ## Examples
 
-- Lead411 push-to-crm all results
-- Lead411 push-to-crm Jane Smith and John Doe
-- Lead411 push-to-crm top 5 contacts to Salesforce
-- Lead411 push-to-crm Acme Corp to HubSpot
+- `Lead411 push-to-crm all results`
+- `Lead411 push-to-crm Jane Smith and John Doe`
+- `Lead411 push-to-crm top 5 contacts to Salesforce`
+- `Lead411 push-to-crm Acme Corp to HubSpot`
 
 ## Behavior
 
 **Step 1 — Check CRM configuration:**
-If CRM context is not already known in this conversation, call get_configured_crm first to confirm:
-- Which CRM is connected
-- Whether a default CRM is set
-- CRM availability status
+If `crm_context` is not already known in this conversation, call `get_configured_crm` first to confirm which CRM is connected, whether a default CRM is set, and its status.
 
 If no CRM is configured, stop and inform the user:
-> "No CRM is connected yet. You can configure one via Lead411 configure-crm."
+> "No CRM is connected yet. You can review supported CRMs and connection steps via `lead411-configure-crm`."
 
-Reuse CRM context from earlier in the conversation — do not call get_configured_crm again if it was already fetched this session.
+Reuse `crm_context` from earlier in the conversation — do not call `get_configured_crm` repeatedly.
 
 **Step 2 — Identify records to push:**
-Resolve IDs from conversation context (prior search, unlock, or get-employee results):
-- Single contact: employee_id
-- Multiple contacts: employee_ids (comma-separated)
-- Single company: company_id
-- Multiple companies: company_ids (comma-separated)
+Resolve IDs from conversation context (prior search, unlock, or `get-employee` results):
+- Single contact → `employee_id`
+- Multiple contacts → `employee_ids` (comma-separated)
+- Single company → `company_id`
+- Multiple companies → `company_ids` (comma-separated)
 
 Never fabricate IDs. If IDs are missing, ask the user to run a search first.
 
-**Step 3 — Confirm before pushing:**
-Always show a push preview and ask for explicit confirmation:
-> "Ready to push [N] contact(s) to [CRM name]. This may create or update records. Confirm?"
+**Step 3 — Confirm before pushing (mandatory):**
+Show a push preview and ask for explicit confirmation:
+> "Ready to push [N] record(s) to [CRM name]. This may create or update records. Confirm?"
 
-Do not call push_to_crm until the user confirms.
+Do not call `push_to_crm` until the user confirms.
 
 **Step 4 — Execute push:**
-Call push_to_crm with resolved IDs and crm_value (from get_configured_crm response).
+Call `push_to_crm` with resolved IDs and `crm_value` (from `get_configured_crm`).
 
-## Output format
+## Output Format
 
-**Push summary after completion:**
+```text
 CRM:      [CRM name]
 Pushed:   [N] records
 
@@ -58,17 +55,14 @@ Results:
 ~ Updated:  [N]
 - Skipped:  [N] (duplicates)
 ✗ Failed:   [N]
+```
 
-For any failures, list the affected records and likely reason.
-
-**After a successful push:**
-- Confirm the records are now in CRM
-- Offer to push additional records if the user has more results in context
+For any failures, list the affected records and likely reason. After a successful push, confirm the records are in CRM and offer to push additional records if more results are in context.
 
 ## Constraints
 - Never push without a separate explicit confirmation from the user for each CRM write action
-- Never fabricate employee_id, company_id, or crm_value
-- Call get_configured_crm at most once per conversation unless user asks to refresh CRM status
-- If CRM is not configured, direct user to Lead411 configure-crm
+- Never fabricate `employee_id`, `company_id`, or `crm_value`
+- Call `get_configured_crm` at most once per conversation unless the user asks to refresh CRM status
+- If CRM is not configured, direct the user to `lead411-configure-crm`
 - Only call tools that appear in the available tool list
-- If a Lead411 tool returns an authentication error (401, Authentication required, or an invalid or expired session), stop and ask the user to reconnect the Lead411 connector from their AI client's connector list. Do not try to sign in through the chat, and do not ask the user for account details in the chat
+- If a Lead411 tool returns an authentication error (`401`, `Authentication required`, or an invalid/expired session), stop and ask the user to reconnect the Lead411 connector from their AI client's connector list. Do not try to sign in through the chat, and do not ask the user for account details in the chat
