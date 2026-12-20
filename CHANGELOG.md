@@ -1,10 +1,10 @@
 # Changelog
 
-## 1.1.15 - 2026-12-20
+## 2.0.0 - 2026-12-20
 
-- Richer `plugin.json` metadata with example prompts, support URL, and terms of use URL
-- Expanded `README.md` with example prompts, skills table, and Claude connection steps
-- Upgraded all seven skills with structured output templates, worked examples, and progressive disclosure via `references/filter-mapping.md`
+- Added four new skills covering uncovered Lead411 tools: account, suppression, exports, and lookalike
+- Added three new workflow skills: prospect, account-research, and onboarding
+- Kept plain-text skill and README formatting for clean directory review
 
 ## 1.1.14 - 2026-12-20
 

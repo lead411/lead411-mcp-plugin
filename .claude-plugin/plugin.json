@@ -1,28 +1,14 @@
 {
   "name": "lead411",
-  "version": "1.1.15",
-  "description": "Lead411 B2B contact and company intelligence for Claude. Try: 'Find VPs of Sales at SaaS companies in California with direct dials', 'Research Stripe tech stack and recent news', 'Unlock Jane Smith and push to Salesforce'.",
+  "version": "2.0.0",
+  "description": "Search contacts and companies, enrich accounts, unlock contact details, and push records to CRM — one-click Lead411 MCP integration for Claude Code and Cowork.",
   "author": {
     "name": "Lead411",
-    "email": "support@lead411.com",
     "url": "https://www.lead411.com/"
   },
   "repository": "https://github.com/lead411/lead411-mcp-plugin",
   "homepage": "https://www.lead411.com/",
-  "supportUrl": "https://www.lead411.com/contact-us/",
-  "privacyPolicyUrl": "https://www.lead411.com/privacy-policy/",
-  "termsOfServiceUrl": "https://www.lead411.com/terms-of-use/",
   "license": "MIT",
-  "keywords": [
-    "lead411",
-    "sales",
-    "prospecting",
-    "b2b",
-    "leads",
-    "contacts",
-    "enrichment",
-    "crm",
-    "intent",
-    "mcp"
-  ]
+  "privacyPolicyUrl": "https://www.lead411.com/privacy-policy/",
+  "keywords": ["lead411", "sales", "prospecting", "b2b", "leads", "contacts", "enrichment", "crm", "mcp"]
 }
