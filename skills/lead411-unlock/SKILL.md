@@ -45,7 +45,6 @@ Title:     [Job title]
 Company:   [Employer]
 Email:     [Direct work email]
 Phone:     [Direct dial number]
-LinkedIn:  [URL]
 Status:    Unlocked ✓  |  Credits used: 1
 ```
 

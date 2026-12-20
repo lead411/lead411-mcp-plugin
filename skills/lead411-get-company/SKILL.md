@@ -1,6 +1,6 @@
 ---
 name: lead411-get-company
-description: "Get a full company profile including firmographics, tech stack, recent news, and job postings. Use when the user wants to understand account fit, look up a company by name, domain, or LinkedIn URL, or research a target account before outreach."
+description: "Get a full company profile including firmographics, tech stack, recent news, and job postings. Use when the user wants to understand account fit, look up a company by name or domain, or research a target account before outreach."
 user-invocable: true
 argument-hint: company name or company ID
 ---
@@ -11,18 +11,16 @@ The company to look up is provided via "$ARGUMENTS". Retrieve an enriched compan
 
 ## Examples
 
-- `/lead411:get-company salesforce.com`
+- `/lead411:get-company Salesforce`
 - `/lead411:get-company Acme Corp`
-- `/lead411:get-company linkedin.com/company/hubspot`
-- `/lead411:get-company stripe.com tech stack and recent news`
+- `/lead411:get-company Stripe tech stack and recent news`
 
 ## Behavior
 
 **Primary call:**
 Always start with `get_company_info`. It accepts:
 - `company_id` (from prior search)
-- `website` (domain or full URL)
-- `linkedin` (LinkedIn company URL)
+- the company domain
 
 Provide at least one identifier. If none is available, ask the user.
 
@@ -50,12 +48,11 @@ Provide at least one identifier. If none is available, ask the user.
 **Core company profile — present as a structured card:**
 ```
 Company:     [Name]
-Website:     [Domain]
+Domain:      [Domain]
 Industry:    [Sector]
 Employees:   [Headcount range]
 Revenue:     [Range]
 HQ:          [City, State, Country]
-LinkedIn:    [URL]
 Founded:     [Year]
 Description: [1-2 sentence summary]
 ```

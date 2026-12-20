@@ -6,18 +6,57 @@ Use Lead411's B2B contact and company intelligence directly inside Claude. Searc
 
 ## Requirements
 
-- Claude Code, Claude Desktop, or Claude in the browser
-- A Lead411 account (free trial or paid plan)
+- [Claude Code](https://claude.ai/code) (CLI, desktop app, or IDE extension)
+- A [Lead411 account](https://www.lead411.com) (free trial or paid plan)
 
-The plugin connects to the Lead411 MCP server and signs you in with your Lead411 account on Lead411's own sign-in page (OAuth). There is nothing to copy or paste into Claude.
+---
 
-## Getting started
+## Installation
 
-1. Add the Lead411 plugin from the Claude plugin directory.
-2. When Claude asks you to connect Lead411, sign in on the Lead411 page that opens. Claude never sees your Lead411 sign-in details.
-3. Try a search, for example `/lead411:search VP of Sales in Austin`.
+### 1. Install the plugin
 
-Your Lead411 session is refreshed automatically. If it expires, reconnect the Lead411 connector from your Claude connector list and sign in again.
+In your terminal, from this directory:
+
+```bash
+claude mcp add --config mcp.json
+```
+
+Or manually add the MCP server to your Claude Code config (`~/.claude/claude_desktop_config.json` or project `.claude/settings.json`):
+
+```json
+{
+  "mcpServers": {
+    "lead411": {
+      "command": "npx",
+      "args": [
+        "mcp-remote",
+        "https://mcp.lead411.com/mcp",
+        "--allow-http",
+        "--header",
+        "X-MCP-UI-MODE: ui"
+      ]
+    }
+  }
+}
+```
+
+### 2. Connect your Lead411 account (OAuth)
+
+The first time you use a Lead411 skill, `mcp-remote` will open your browser and prompt you to authorize Claude to access your Lead411 account. This is a one-time OAuth step — your token is stored locally and refreshed automatically.
+
+No API keys to copy. No connector browser required.
+
+### 3. Copy the skills
+
+Place the `.claude/skills/` directory from this repo into your project or home Claude config directory:
+
+```bash
+# For project-level (affects only this project)
+cp -r .claude/ /your/project/.claude/
+
+# For global use across all projects
+cp -r .claude/ ~/.claude/
+```
 
 ---
 
@@ -37,31 +76,73 @@ Your Lead411 session is refreshed automatically. If it expires, reconnect the Le
 
 ## Example workflows
 
-**Find VP-level contacts in SaaS companies using Salesforce**
+### Find VP-level contacts in SaaS companies using Salesforce
 
-Ask `/lead411:search VP of Sales, SaaS, uses Salesforce, 50-200 employees, California`. Claude returns a shortlist of matching contacts with title, company, location, and contact availability, and suggests refinements such as Directors only or a narrower sub-industry.
+```
+/lead411:search VP of Sales, SaaS, uses Salesforce, 50-200 employees, California
+```
 
-**Research a target account before outreach**
+Returns a shortlist of matching contacts with title, company, location, and contact availability. Suggests refinements like filtering to Directors only or narrowing by sub-industry.
 
-Ask `/lead411:get-company Acme Corp` for the full company profile, then follow up with "Also show me their tech stack and recent news" or "Now show me VPs and above at that company".
+---
 
-**Unlock and push a high-intent lead**
+### Research a target account before outreach
 
-Search with `/lead411:search Head of Engineering, Series B startups, New York`, then ask "Unlock Jane Smith at Acme Corp" and "Push Jane to HubSpot". Claude shows the credit cost before an unlock and a preview before a CRM push.
+```
+/lead411:get-company acme.com
+```
 
-**Enrich a company list from a spreadsheet**
+Returns the full company profile. Follow up with:
+```
+Also show me their tech stack and recent news
+```
+```
+Now show me VPs and above at that company
+```
 
-Paste a list of company domains or share a CSV, then run `/lead411:enrich`. Claude returns enriched firmographics for each company, and you can push matching accounts to your CRM in one step.
+---
 
-**Set up CRM integration**
+### Unlock and push a high-intent lead
 
-Run `/lead411:configure-crm` to see supported CRMs and your current connection status. If no CRM is connected, Claude explains how to connect one from your Lead411 account.
+```
+/lead411:search Head of Engineering, Series B startups, New York
+```
+```
+Unlock Jane Smith at Acme Corp
+```
+```
+Push Jane to HubSpot
+```
+
+Credit confirmation is shown before unlock. CRM push preview is shown before sync.
+
+---
+
+### Enrich a company list from a spreadsheet
+
+Paste a list of domains or upload a CSV, then:
+```
+/lead411:enrich
+acme.com, globex.com, initech.com, umbrella.com
+```
+
+Returns enriched firmographics for each company. Push matching accounts to CRM in one step.
+
+---
+
+### Set up CRM integration
+
+```
+/lead411:configure-crm
+```
+
+Shows supported CRMs and your current connection status. Guides you to Lead411 Settings to authorize a new CRM if none is connected.
 
 ---
 
 ## Credit usage
 
-Unlock actions (`/lead411:unlock`) consume 1 Lead411 credit per record. The plugin always shows a confirmation with the credit cost before proceeding. CRM pushes and searches do not consume credits.
+Unlock actions (`/lead411:unlock`) consume 1 Lead411 credit per record. The plugin always shows a confirmation prompt with the credit cost before proceeding. CRM pushes and searches do not consume credits.
 
 ---
 
@@ -71,41 +152,45 @@ Lead411 supports direct CRM sync with platforms including Salesforce, HubSpot, P
 
 ---
 
+## Local development & testing
+
+Test the plugin locally without installing it from a marketplace:
+
+```bash
+claude --plugin-dir ./lead411-mcp-plugin
+```
+
+Then try any skill:
+```
+/lead411:search VP of Sales in Austin
+/lead411:get-company stripe.com
+```
+
+Run `/reload-plugins` inside Claude Code to pick up changes without restarting.
+
+To test multiple plugins at once:
+```bash
+claude --plugin-dir ./lead411-mcp-plugin --plugin-dir ./other-plugin
+```
+
+---
+
 ## Troubleshooting
 
-**A skill reports an expired session or a sign-in error**
-Reconnect the Lead411 connector from your Claude connector list and sign in again on the Lead411 page. Never share your Lead411 sign-in details in the chat.
+**OAuth prompt doesn't appear on first use**
+Start a new Cowork session after installing the plugin and run any `/lead411:` skill — the OAuth screen should appear automatically.
 
-**Claude says Lead411 is set up as not requiring sign-in (status 401)**
-The connector was added without sign-in, and that choice can't be edited. Remove the Lead411 connector, add it again with the option that requires sign-in, and connect.
+**"No CRM configured" error on push**
+Run `/lead411:configure-crm` and follow the setup instructions to connect your CRM in Lead411 Settings.
 
-**The plugin still behaves like an older version**
-Update the Lead411 plugin from the Claude plugin directory, then reload plugins or restart Claude.
-
-**"No CRM configured" when pushing**
-Run `/lead411:configure-crm` and connect your CRM from your Lead411 account.
-
-**Searches return no results**
-Check that your Lead411 account has an active plan, then try a broader search.
+**Tool calls return no results**
+Check that your Lead411 account has an active plan and that the MCP server is reachable: `curl https://mcp.lead411.com/mcp`
 
 ---
 
-## Data Sources, Legal Basis & Opt-Out
+## Resources
 
-Lead411 provides B2B company and business contact intelligence through this plugin:
-
-- **Data sources:** Business contact and company profiles are compiled from publicly available business information (such as company pages, press releases, and public business filings), user-submitted information, and licensed third-party data providers and service partners.
-- **Legal basis:** Lead411 processes business contact data on the basis of **legitimate interests** (including EU/UK GDPR Article 6(1)(f), where those interests are not overridden by the individual's rights), contractual necessity, and compliance with applicable data protection laws (including GDPR and U.S. state privacy laws such as CCPA/CPRA).
-- **Opt-out & removal:** Any listed individual may opt out, object to processing, or request deletion of their business contact details at any time using the Your Privacy Choices request form on Lead411's site, or by contacting Lead411 support by email.
-
-For full details, see the Lead411 Privacy Policy on Lead411's site.
-
----
-
-## Support
-
-For help with your Lead411 account, plan, or CRM integration, contact Lead411 support.
-
-## License
-
-MIT
+- [Lead411 website](https://www.lead411.com)
+- [Lead411 API docs](https://www.lead411.com/api)
+- [Claude Code docs](https://docs.anthropic.com/claude-code)
+- [Claude Plugin docs](https://code.claude.com/docs/en/plugins)

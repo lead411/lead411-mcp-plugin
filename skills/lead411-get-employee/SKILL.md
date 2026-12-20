@@ -12,9 +12,7 @@ The person or company to look up is provided via "$ARGUMENTS". Retrieve an enric
 ## Examples
 
 - `/lead411:get-employee Jane Smith at Acme Corp`
-- `/lead411:get-employee jane@acme.com`
-- `/lead411:get-employee employees at salesforce.com`
-- `/lead411:get-employee John Doe LinkedIn linkedin.com/in/johndoe`
+- `/lead411:get-employee employees at Salesforce`
 
 ## Behavior
 
@@ -50,7 +48,6 @@ Company:     [Employer]
 Location:    [City, State, Country]
 Email:       [Work email — if available, else note "locked — use /lead411:unlock"]
 Phone:       [Direct dial — if available, else note "locked — use /lead411:unlock"]
-LinkedIn:    [URL]
 ```
 
 **Company employee list — present as a table:**

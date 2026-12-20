@@ -14,7 +14,7 @@ The records to push are specified via "$ARGUMENTS". Sync selected contacts or co
 - `/lead411:push-to-crm all results`
 - `/lead411:push-to-crm Jane Smith and John Doe`
 - `/lead411:push-to-crm top 5 contacts to Salesforce`
-- `/lead411:push-to-crm acme.com to HubSpot`
+- `/lead411:push-to-crm Acme Corp to HubSpot`
 
 ## Behavior
 

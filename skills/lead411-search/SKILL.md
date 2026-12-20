@@ -15,7 +15,7 @@ The user's search criteria is provided via "$ARGUMENTS". Parse it into structure
 - `/lead411:search CTOs in Los Angeles with email only`
 - `/lead411:search Head of Engineering at fintech startups 200-500 employees`
 - `/lead411:search marketing directors using HubSpot direct dial only`
-- `/lead411:search acme.com contacts`
+- `/lead411:search Acme Corp contacts`
 
 ## Behavior
 
@@ -25,7 +25,7 @@ The user's search criteria is provided via "$ARGUMENTS". Parse it into structure
 - Mixed or unspecified → use `FilterType: resultTypeAll`
 
 **Tool selection:**
-- Use `search_employee_or_company_data` as the primary tool — it supports the full filter set (industry, location, revenue, employee size, technology, news signals, hiring signals, LinkedIn URL, company domain/CSV).
+- Use `search_employee_or_company_data` as the primary tool — it supports the full filter set (industry, location, revenue, employee size, technology, news signals, hiring signals, company domain/CSV).
 - Use `search_employees_query` when the user provides a structured programmatic filter dictionary or when follow-up refinements need isolated filter control.
 
 **Filter mapping from user input:**
@@ -36,7 +36,7 @@ The user's search criteria is provided via "$ARGUMENTS". Parse it into structure
 | Location (state) | `States` |
 | Location (city/zip) | `cityPostal` |
 | Company name | `company_name` |
-| Company domain/website | pass as part of `company_name` or via `companies[]` array |
+| Company domain | pass as part of `company_name` or via `companies[]` array |
 | Revenue range | `FilterRevenue` |
 | Employee count | `FilterEmployee` |
 | Technology used | `technology_uses_text` |
@@ -44,7 +44,6 @@ The user's search criteria is provided via "$ARGUMENTS". Parse it into structure
 | News/trigger event | `news_category_source` |
 | Has direct dial / "direct dial only" / "has phone" | `has_direct_dial=has_direct_dial_yes` |
 | Has email / "only emails" / "valid email" / "email available" | `email_filter=peopleResultsEmails` |
-| Has LinkedIn / "has LinkedIn URL" / "LinkedIn only" | `linkedinResult=linkedin_yes` |
 
 **CRM context (after every successful search):**
 After a successful search call that returns results, check CRM context:

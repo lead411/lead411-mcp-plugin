@@ -1,6 +1,6 @@
 ---
 name: lead411-enrich
-description: "Batch enrich a list of companies from a CSV, pasted list, or URL list with Lead411 firmographic and signal data. Use when the user has multiple company domains or names to enrich at once rather than one at a time."
+description: "Batch enrich a list of companies from a CSV or pasted list with Lead411 firmographic and signal data. Use when the user has multiple company domains or names to enrich at once rather than one at a time."
 user-invocable: true
 argument-hint: CSV file, company list, or company names to enrich
 ---
@@ -11,14 +11,14 @@ The company list to enrich is provided via "$ARGUMENTS" or as an uploaded file. 
 
 ## Examples
 
-- `/lead411:enrich acme.com, stripe.com, hubspot.com`
+- `/lead411:enrich Acme Corp, Stripe, HubSpot`
 - `/lead411:enrich [paste CSV content]`
 - `/lead411:enrich companies from the list above`
 
 ## Behavior
 
 **When to use this skill vs. others:**
-- User has a list/CSV of company URLs or names to enrich → this skill (`enrich_companies_csv`)
+- User has a list/CSV of company domains or names to enrich → this skill (`enrich_companies_csv`)
 - User wants to search for companies by filters (industry, size, etc.) → use `/lead411:search`
 - User wants a single company profile → use `/lead411:get-company`
 
@@ -27,11 +27,11 @@ The company list to enrich is provided via "$ARGUMENTS" or as an uploaded file. 
 1. **Structured JSON array (preferred):** Parse the user's input (CSV rows, pasted list, table) into a `companies[]` array of objects with any available fields:
    ```json
    [
-     { "url": "acme.com", "company_name": "Acme Corp" },
-     { "linkedin_url": "linkedin.com/company/globex", "company_name": "Globex" }
+     { "company_name": "Acme Corp" },
+     { "company_name": "Globex" }
    ]
    ```
-   Each object can include: `url`/`domain`/`website`, `linkedin_url`, `company_name`
+   Each object can include: `domain` and `company_name`
 
 2. **CSV base64 fallback:** Only use `csv_base64` if the `companies[]` call fails with a file-required error like `"Please upload csv/zip file"`.
 
@@ -45,7 +45,7 @@ Call `get_configured_crm` if CRM context is not already known — the tool descr
 ## Output format
 
 Present enriched results as a table with available columns:
-Company | Domain | Industry | Employees | Revenue | HQ | LinkedIn | Tech Signals
+Company | Domain | Industry | Employees | Revenue | HQ | Tech Signals
 
 After enrichment:
 1. Show: X companies enriched, Y not found / insufficient data
