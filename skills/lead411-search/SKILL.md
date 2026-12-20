@@ -7,48 +7,48 @@ argument-hint: keywords, title, industry, location, company name, or filters
 
 # Lead411 Search
 
-The user's search criteria is provided via "$ARGUMENTS". Parse it into structured filters and find matching contacts or companies from Lead411.
+The user's search criteria is provided in the user's request. Parse it into structured filters and find matching contacts or companies from Lead411.
 
 ## Examples
 
-- `/lead411:search VP of Sales at SaaS companies in California`
-- `/lead411:search CTOs in Los Angeles with email only`
-- `/lead411:search Head of Engineering at fintech startups 200-500 employees`
-- `/lead411:search marketing directors using HubSpot direct dial only`
-- `/lead411:search Acme Corp contacts`
+- Lead411 search VP of Sales at SaaS companies in California
+- Lead411 search CTOs in Los Angeles with email only
+- Lead411 search Head of Engineering at fintech startups 200-500 employees
+- Lead411 search marketing directors using HubSpot direct dial only
+- Lead411 search Acme Corp contacts
 
 ## Behavior
 
 **Determine result type first:**
-- User wants people/contacts → use `FilterType: resultTypePeople`
-- User wants companies only → use `FilterType: resultTypeCompany`
-- Mixed or unspecified → use `FilterType: resultTypeAll`
+- User wants people/contacts → use FilterType: resultTypePeople
+- User wants companies only → use FilterType: resultTypeCompany
+- Mixed or unspecified → use FilterType: resultTypeAll
 
 **Tool selection:**
-- Use `search_employee_or_company_data` as the primary tool — it supports the full filter set (industry, location, revenue, employee size, technology, news signals, hiring signals, company domain/CSV).
-- Use `search_employees_query` when the user provides a structured programmatic filter dictionary or when follow-up refinements need isolated filter control.
+- Use search_employee_or_company_data as the primary tool — it supports the full filter set (industry, location, revenue, employee size, technology, news signals, hiring signals, company domain/CSV).
+- Use search_employees_query when the user provides a structured programmatic filter dictionary or when follow-up refinements need isolated filter control.
 
 **Filter mapping from user input:**
 | User says | Parameter |
 |---|---|
-| Job title / role / function | `title_keyword` |
-| Industry | `Industry` |
-| Location (state) | `States` |
-| Location (city/zip) | `cityPostal` |
-| Company name | `company_name` |
-| Company domain | pass as part of `company_name` or via `companies[]` array |
-| Revenue range | `FilterRevenue` |
-| Employee count | `FilterEmployee` |
-| Technology used | `technology_uses_text` |
-| Currently hiring for role | `currently_hiring_title` |
-| News/trigger event | `news_category_source` |
-| Has direct dial / "direct dial only" / "has phone" | `has_direct_dial=has_direct_dial_yes` |
-| Has email / "only emails" / "valid email" / "email available" | `email_filter=peopleResultsEmails` |
+| Job title / role / function | title_keyword |
+| Industry | Industry |
+| Location (state) | States |
+| Location (city/zip) | cityPostal |
+| Company name | company_name |
+| Company domain | pass as part of company_name or via companies[] array |
+| Revenue range | FilterRevenue |
+| Employee count | FilterEmployee |
+| Technology used | technology_uses_text |
+| Currently hiring for role | currently_hiring_title |
+| News/trigger event | news_category_source |
+| Has direct dial / "direct dial only" / "has phone" | has_direct_dial=has_direct_dial_yes |
+| Has email / "only emails" / "valid email" / "email available" | email_filter=peopleResultsEmails |
 
 **CRM context (after every successful search):**
 After a successful search call that returns results, check CRM context:
-- If `crm_context` already exists in this conversation → reuse it, do not call again
-- If `crm_context` is not yet known → call `get_configured_crm` and store the result before responding to the user
+- If crm_context already exists in this conversation → reuse it, do not call again
+- If crm_context is not yet known → call get_configured_crm and store the result before responding to the user
 
 This ensures CRM push actions are always ready to offer without an extra round-trip later.
 
@@ -56,7 +56,7 @@ This ensures CRM push actions are always ready to offer without an extra round-t
 - "also" / "too" → append new filters to the existing search
 - "only" / "just" → narrow existing filters
 - "actually" / "instead" → replace filters entirely
-- Pagination: increment `page` by 1 per request
+- Pagination: increment page by 1 per request
 
 ## No-results behavior
 
@@ -84,7 +84,7 @@ The Lead411 search tool renders its own results UI — **do not duplicate it wit
 After the tool response, only add:
 1. A one-line summary (e.g., "Found 24 results for VPs of Sales in California.")
 2. 2-3 suggested refinements based on the filters used (e.g., "Narrow to Director level?", "Filter to companies using Salesforce?")
-3. Offered next actions: get full profile (`/lead411:get-employee`), unlock contact details (`/lead411:unlock`), or push to CRM (`/lead411:push-to-crm`)
+3. Offered next actions: get full profile (Lead411 get-employee), unlock contact details (Lead411 unlock), or push to CRM (Lead411 push-to-crm)
 
 ## Constraints
 - Never fabricate IDs, emails, or contact data

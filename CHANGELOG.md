@@ -1,20 +1,15 @@
 # Changelog
 
-All notable changes to the Lead411 Claude Plugin are documented here.
+## 1.1.13 - 2026-12-20
 
-## [1.0.0] - 2026-04-29
+- Skill text rewritten in plain language
+- Shorter README focused on what Lead411 does and on data sources, legal basis, and opt-out
 
-### Added
-- `/lead411:search` — search contacts and companies by title, industry, location, revenue, tech stack, and hiring signals
-- `/lead411:get-employee` — enriched profile lookup by name, email, LinkedIn URL, or employee ID
-- `/lead411:get-company` — full company profile including firmographics, tech stack, news, and job postings
-- `/lead411:unlock` — reveal gated contact details (email, direct dial); consumes 1 credit per record
-- `/lead411:push-to-crm` — sync selected contacts or companies to the user's connected CRM
-- `/lead411:configure-crm` — view supported CRMs and check current CRM connection status
-- `/lead411:enrich` — batch enrich a list of company domains or URLs with Lead411 firmographic data
-- Native OAuth flow via `.mcp.json` HTTP type — no API key setup required
-- `$ARGUMENTS` support across all skills for dynamic user input
-- No-results retry policy: at most one auto-retry with a transparent filter change; hard stop after that
-- CRM context auto-fetch after every successful search
-- Explicit filter value mappings for email, direct dial, and LinkedIn filters
-- Lead411 native UI respected — Claude does not duplicate search results in a markdown table
+## 1.1.0 to 1.1.12 - 2026-12-18 to 2026-12-20
+
+- Updates for the Claude directory review
+
+## 1.0.0 - 2026-04-29
+
+- First release with seven skills: search, employee profiles, company profiles, unlock, CRM sync, CRM status, and batch enrich
+- Sign-in through Lead411 OAuth

@@ -7,34 +7,34 @@ argument-hint: contact or company names, IDs, or all results from prior search
 
 # Lead411 Push to CRM
 
-The records to push are specified via "$ARGUMENTS". Sync selected contacts or companies into the user's configured CRM.
+The records to push are specified in the user's request. Sync selected contacts or companies into the user's configured CRM.
 
 ## Examples
 
-- `/lead411:push-to-crm all results`
-- `/lead411:push-to-crm Jane Smith and John Doe`
-- `/lead411:push-to-crm top 5 contacts to Salesforce`
-- `/lead411:push-to-crm Acme Corp to HubSpot`
+- Lead411 push-to-crm all results
+- Lead411 push-to-crm Jane Smith and John Doe
+- Lead411 push-to-crm top 5 contacts to Salesforce
+- Lead411 push-to-crm Acme Corp to HubSpot
 
 ## Behavior
 
 **Step 1 — Check CRM configuration:**
-If CRM context is not already known in this conversation, call `get_configured_crm` first to confirm:
+If CRM context is not already known in this conversation, call get_configured_crm first to confirm:
 - Which CRM is connected
 - Whether a default CRM is set
 - CRM availability status
 
 If no CRM is configured, stop and inform the user:
-> "No CRM is connected yet. You can configure one via `/lead411:configure-crm`."
+> "No CRM is connected yet. You can configure one via Lead411 configure-crm."
 
-Reuse CRM context from earlier in the conversation — do not call `get_configured_crm` again if it was already fetched this session.
+Reuse CRM context from earlier in the conversation — do not call get_configured_crm again if it was already fetched this session.
 
 **Step 2 — Identify records to push:**
 Resolve IDs from conversation context (prior search, unlock, or get-employee results):
-- Single contact: `employee_id`
-- Multiple contacts: `employee_ids` (comma-separated)
-- Single company: `company_id`
-- Multiple companies: `company_ids` (comma-separated)
+- Single contact: employee_id
+- Multiple contacts: employee_ids (comma-separated)
+- Single company: company_id
+- Multiple companies: company_ids (comma-separated)
 
 Never fabricate IDs. If IDs are missing, ask the user to run a search first.
 
@@ -42,15 +42,14 @@ Never fabricate IDs. If IDs are missing, ask the user to run a search first.
 Always show a push preview and ask for explicit confirmation:
 > "Ready to push [N] contact(s) to [CRM name]. This may create or update records. Confirm?"
 
-Do not call `push_to_crm` until the user confirms.
+Do not call push_to_crm until the user confirms.
 
 **Step 4 — Execute push:**
-Call `push_to_crm` with resolved IDs and `crm_value` (from `get_configured_crm` response).
+Call push_to_crm with resolved IDs and crm_value (from get_configured_crm response).
 
 ## Output format
 
 **Push summary after completion:**
-```
 CRM:      [CRM name]
 Pushed:   [N] records
 
@@ -59,7 +58,6 @@ Results:
 ~ Updated:  [N]
 - Skipped:  [N] (duplicates)
 ✗ Failed:   [N]
-```
 
 For any failures, list the affected records and likely reason.
 
@@ -70,5 +68,5 @@ For any failures, list the affected records and likely reason.
 ## Constraints
 - Never push without explicit user confirmation
 - Never fabricate employee_id, company_id, or crm_value
-- Call `get_configured_crm` at most once per conversation unless user asks to refresh CRM status
-- If CRM is not configured, direct user to `/lead411:configure-crm`
+- Call get_configured_crm at most once per conversation unless user asks to refresh CRM status
+- If CRM is not configured, direct user to Lead411 configure-crm

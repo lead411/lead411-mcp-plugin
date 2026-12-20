@@ -3,8 +3,8 @@ node_modules/
 .DS_Store
 Thumbs.db
 
-# Plugin build artifact — regenerate with build script
+# Packaged archives, rebuilt outside the repository
 *.plugin
 
-# Local-only files, not part of the published plugin
+# Local-only files
 .claude/*.local.json
