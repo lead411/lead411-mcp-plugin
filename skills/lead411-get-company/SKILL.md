@@ -1,8 +1,8 @@
 ---
 name: lead411-get-company
-description: Get a full company profile including firmographics, tech stack, recent news, and job postings. Use when the user wants to understand account fit, look up a company by name or domain, or research a target account before outreach.
+description: "Get a full company profile including firmographics, tech stack, recent news, and job postings. Use when the user wants to understand account fit, look up a company by name, domain, or LinkedIn URL, or research a target account before outreach."
 user-invocable: true
-argument-hint: company name, domain, or company ID
+argument-hint: [company name, domain, LinkedIn URL, or company ID]
 ---
 
 # Lead411 Get Company
@@ -78,4 +78,3 @@ Suggest next steps:
 - Single-company tool only — never loop for batch lookups
 - Do not fabricate company_id, revenue, or headcount
 - If identifier is missing, ask the user before calling
-- If a Lead411 tool returns an authentication error (401, Authentication required, or an invalid or expired session), stop and ask the user to reconnect the Lead411 connector from their AI client's connector list. Do not try to sign in through the chat, and do not ask the user for account details in the chat

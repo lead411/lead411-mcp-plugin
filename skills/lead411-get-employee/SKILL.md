@@ -1,8 +1,8 @@
 ---
 name: lead411-get-employee
-description: Get an enriched profile for a specific person or list employees at a company. Use when the user wants to deep-dive on a contact before outreach, look up someone by name, email, or employee ID, or see all contacts at a known company.
+description: "Get an enriched profile for a specific person or list employees at a company. Use when the user wants to deep-dive on a contact before outreach, look up someone by name, email, or employee ID, or see all contacts at a known company."
 user-invocable: true
-argument-hint: employee name, email, employee ID, or company ID
+argument-hint: [employee name, email, LinkedIn URL, employee ID, or company ID]
 ---
 
 # Lead411 Get Employee
@@ -65,4 +65,3 @@ After output:
 - Never fabricate employee_id, company_id, email, or phone
 - Do not call `get_employee_information` when the user's intent is to unlock gated details — use `/lead411:unlock` for that
 - If required input is missing, ask before calling the tool
-- If a Lead411 tool returns an authentication error (401, Authentication required, or an invalid or expired session), stop and ask the user to reconnect the Lead411 connector from their AI client's connector list. Do not try to sign in through the chat, and do not ask the user for account details in the chat

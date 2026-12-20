@@ -1,8 +1,8 @@
 ---
 name: lead411-unlock
-description: Reveal gated contact details (direct phone, work email) for a specific Lead411 contact. Use when the user explicitly wants to unlock a contact record, reveal locked information, or access direct contact details for a high-intent prospect. Consumes 1 credit per record.
+description: "Reveal gated contact details (direct phone, work email) for a specific Lead411 contact. Use when the user explicitly wants to unlock a contact record, reveal locked information, or access direct contact details for a high-intent prospect. Consumes 1 credit per record."
 user-invocable: true
-argument-hint: employee name or employee ID from prior search
+argument-hint: [employee name or employee ID from prior search]
 ---
 
 # Lead411 Unlock
@@ -63,4 +63,3 @@ After unlock:
 - Never fabricate employee_id — if not resolvable from context, ask the user
 - Never call this tool without user confirmation (credit consumption)
 - Use `get_employee_information` (not this tool) when the user only wants profile details without unlocking
-- If a Lead411 tool returns an authentication error (401, Authentication required, or an invalid or expired session), stop and ask the user to reconnect the Lead411 connector from their AI client's connector list. Do not try to sign in through the chat, and do not ask the user for account details in the chat

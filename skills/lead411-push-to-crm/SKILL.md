@@ -1,8 +1,8 @@
 ---
 name: lead411-push-to-crm
-description: Push selected contacts or companies from Lead411 into the user's connected CRM. Use when the user wants to sync qualified leads or accounts to their CRM after a search, unlock, or enrichment workflow.
+description: "Push selected contacts or companies from Lead411 into the user's connected CRM. Use when the user wants to sync qualified leads or accounts to their CRM after a search, unlock, or enrichment workflow."
 user-invocable: true
-argument-hint: contact or company names, IDs, or all results from prior search
+argument-hint: [contact or company names, IDs, or "all results" from prior search]
 ---
 
 # Lead411 Push to CRM
@@ -72,4 +72,3 @@ For any failures, list the affected records and likely reason.
 - Never fabricate employee_id, company_id, or crm_value
 - Call `get_configured_crm` at most once per conversation unless user asks to refresh CRM status
 - If CRM is not configured, direct user to `/lead411:configure-crm`
-- If a Lead411 tool returns an authentication error (401, Authentication required, or an invalid or expired session), stop and ask the user to reconnect the Lead411 connector from their AI client's connector list. Do not try to sign in through the chat, and do not ask the user for account details in the chat

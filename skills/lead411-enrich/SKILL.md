@@ -1,8 +1,8 @@
 ---
 name: lead411-enrich
-description: Batch enrich a list of companies from a CSV, a pasted list, or a list of domains with Lead411 firmographic and signal data. Use when the user has multiple company domains or names to enrich at once rather than one at a time.
+description: "Batch enrich a list of companies from a CSV, pasted list, or URL list with Lead411 firmographic and signal data. Use when the user has multiple company domains or names to enrich at once rather than one at a time."
 user-invocable: true
-argument-hint: CSV file, list of domains, or company names to enrich
+argument-hint: [CSV file, list of domains/URLs, or company names to enrich]
 ---
 
 # Lead411 Enrich Companies
@@ -60,4 +60,3 @@ After enrichment:
 - Never fabricate enrichment data
 - If no company identifiers are provided, ask the user to share the list before calling the tool
 - For filter-based company discovery from a CSV, direct the user to `/lead411:search` instead
-- If a Lead411 tool returns an authentication error (401, Authentication required, or an invalid or expired session), stop and ask the user to reconnect the Lead411 connector from their AI client's connector list. Do not try to sign in through the chat, and do not ask the user for account details in the chat

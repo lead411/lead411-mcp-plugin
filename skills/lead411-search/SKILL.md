@@ -1,8 +1,8 @@
 ---
 name: lead411-search
-description: Search Lead411 for contacts or companies by title, industry, location, revenue, tech stack, or hiring signals. Use when the user wants to find people or accounts, apply filters, or refine and paginate existing Lead411 search results.
+description: "Search Lead411 for contacts or companies by title, industry, location, revenue, tech stack, or hiring signals. Use when the user wants to find people or accounts, apply filters, or refine and paginate existing Lead411 search results."
 user-invocable: true
-argument-hint: keywords, title, industry, location, company name/domain, or filters
+argument-hint: [keywords, title, industry, location, company name/domain, or filters]
 ---
 
 # Lead411 Search
@@ -91,4 +91,3 @@ After the tool response, only add:
 - Never fabricate IDs, emails, or contact data
 - Do not manually filter results in chat — always re-call the tool with updated filters
 - If required filters are ambiguous, ask the user before calling the tool
-- If a Lead411 tool returns an authentication error (401, Authentication required, or an invalid or expired session), stop and ask the user to reconnect the Lead411 connector from their AI client's connector list. Do not try to sign in through the chat, and do not ask the user for account details in the chat
