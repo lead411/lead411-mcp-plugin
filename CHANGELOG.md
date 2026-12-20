@@ -2,6 +2,11 @@
 
 All notable changes to the Lead411 Claude Plugin are documented here.
 
+## [1.1.6] - 2026-12-20
+
+### Fixed
+- Directory update policy: matched `.mcp.json` to the live `v1.0.0` server definition so automated review can approve the update (OAuth discovery continues via the MCP server's standard metadata)
+
 ## [1.1.5] - 2026-12-20
 
 ### Fixed

@@ -2,10 +2,7 @@
   "mcpServers": {
     "lead411": {
       "type": "http",
-      "url": "https://mcp.lead411.com/mcp",
-      "oauth": {
-        "scopes": "lead411.mcp.read lead411.mcp.write"
-      }
+      "url": "https://mcp.lead411.com/mcp"
     }
   }
 }
