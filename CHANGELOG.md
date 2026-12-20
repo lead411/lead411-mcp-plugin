@@ -2,6 +2,11 @@
 
 All notable changes to the Lead411 Claude Plugin are documented here.
 
+## [1.1.5] - 2026-12-20
+
+### Fixed
+- Directory update policy: removed bundled icon asset so image files match the live `v1.0.0` release (listing icon is managed in the directory portal)
+
 ## [1.1.4] - 2026-12-18
 
 ### Added
