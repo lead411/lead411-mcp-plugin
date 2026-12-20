@@ -2,6 +2,11 @@
 
 All notable changes to the Lead411 Claude Plugin are documented here.
 
+## [1.1.10] - 2026-12-20
+
+### Fixed
+- Skill argument hints written as plain one-line fields so Claude Code and the plugin directory read them the same way
+
 ## [1.1.9] - 2026-12-20
 
 ### Changed

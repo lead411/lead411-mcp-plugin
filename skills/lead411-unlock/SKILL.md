@@ -2,7 +2,7 @@
 name: lead411-unlock
 description: "Reveal gated contact details (direct phone, work email) for a specific Lead411 contact. Use when the user explicitly wants to unlock a contact record, reveal locked information, or access direct contact details for a high-intent prospect. Consumes 1 credit per record."
 user-invocable: true
-argument-hint: [employee name or employee ID from prior search]
+argument-hint: employee name or employee ID from prior search
 ---
 
 # Lead411 Unlock

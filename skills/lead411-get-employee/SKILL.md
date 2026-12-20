@@ -2,7 +2,7 @@
 name: lead411-get-employee
 description: "Get an enriched profile for a specific person or list employees at a company. Use when the user wants to deep-dive on a contact before outreach, look up someone by name, email, or employee ID, or see all contacts at a known company."
 user-invocable: true
-argument-hint: [employee name, email, LinkedIn URL, employee ID, or company ID]
+argument-hint: employee name, employee ID, or company ID
 ---
 
 # Lead411 Get Employee

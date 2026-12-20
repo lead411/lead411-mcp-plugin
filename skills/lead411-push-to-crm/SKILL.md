@@ -2,7 +2,7 @@
 name: lead411-push-to-crm
 description: "Push selected contacts or companies from Lead411 into the user's connected CRM. Use when the user wants to sync qualified leads or accounts to their CRM after a search, unlock, or enrichment workflow."
 user-invocable: true
-argument-hint: [contact or company names, IDs, or "all results" from prior search]
+argument-hint: contact or company names, IDs, or all results from prior search
 ---
 
 # Lead411 Push to CRM

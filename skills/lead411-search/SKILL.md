@@ -2,7 +2,7 @@
 name: lead411-search
 description: "Search Lead411 for contacts or companies by title, industry, location, revenue, tech stack, or hiring signals. Use when the user wants to find people or accounts, apply filters, or refine and paginate existing Lead411 search results."
 user-invocable: true
-argument-hint: [keywords, title, industry, location, company name/domain, or filters]
+argument-hint: keywords, title, industry, location, company name, or filters
 ---
 
 # Lead411 Search
