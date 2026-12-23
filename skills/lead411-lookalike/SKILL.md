@@ -18,7 +18,7 @@ Find companies similar to the seed company or companies provided in the user's r
 
 **Step 1 — Resolve the seed company:**
 - If company_id is already in conversation context, use it directly.
-- Otherwise, look up the seed company with get_company_info or get_company if needed to confirm the right account.
+- Otherwise, look up the seed company with get_company_info if needed to confirm the right account.
 
 **Step 2 — Find similar companies:**
 - Call get_similar_companies with the resolved seed company identifier.

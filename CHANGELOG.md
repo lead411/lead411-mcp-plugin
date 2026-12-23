@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1 - 2026-12-23
+
+- Corrected guest enrichment guidance and inputs for one person or one company without a Lead411 account, including how to explain a locked price quote
+- Signed-in subscribers stay on the subscriber profile tools; lookalike seed lookups use the subscriber company profile tool
+
 ## 2.0.0 - 2026-12-20
 
 - Added four new skills covering uncovered Lead411 tools: account, suppression, exports, and lookalike

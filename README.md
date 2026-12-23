@@ -2,6 +2,8 @@
 
 Lead411 business contact and company intelligence inside Claude: search for leads, enrich company accounts, reveal contact details, and send records to your CRM.
 
+Without a Lead411 account, Claude can enrich a single person or a single company for a per-record price. Lead411 subscribers get the same data through their plan by connecting their Lead411 account.
+
 ## Data Sources, Legal Basis & Opt-Out
 
 Lead411 provides B2B company and business contact intelligence through these skills:

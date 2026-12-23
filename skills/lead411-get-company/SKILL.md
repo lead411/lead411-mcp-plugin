@@ -1,6 +1,6 @@
 ---
 name: lead411-get-company
-description: "Get a full company profile including firmographics, tech stack, recent news, and job postings. Use when the user wants to understand account fit, look up a company by name or domain, or research a target account before outreach."
+description: "Get a full company profile including firmographics, tech stack, recent news, and job postings. Use when the user wants to understand account fit, look up a company by name or domain, research a target account before outreach, or enrich one company without a Lead411 account."
 user-invocable: true
 argument-hint: company name or company ID
 ---
@@ -14,11 +14,12 @@ The company to look up is provided in the user's request. Retrieve an enriched c
 - Lead411 get-company Salesforce
 - Lead411 get-company Acme Corp
 - Lead411 get-company Stripe tech stack and recent news
+- Lead411 enrich the company at acme.example (no Lead411 account)
 
 ## Behavior
 
 **Primary call:**
-Start with get_company_info for a full company profile, or use get_company for a quick company enrichment lookup. It accepts:
+Start with get_company_info for a full company profile. It accepts:
 - company_id (from prior search)
 - the company domain
 
@@ -42,6 +43,23 @@ Provide at least one identifier. If none is available, ask the user.
 **ID resolution:**
 - If company_id is available from prior search or conversation context, use it directly.
 - Never call get_company_info in a loop for multiple companies — direct the user to Lead411 enrich for batch enrichment.
+
+**Guest enrichment (no Lead411 account):**
+- If the user is signed in to Lead411 (for example, a Lead411 subscriber tool already worked in this conversation), always use get_company_info. Never use get_company for a signed-in user.
+- Use get_company only when all of these are true: the user asks to enrich or for enrichment of ONE company, the user is not signed in to Lead411, and the user gave the company's website URL or the company's public profile URL. Pass exactly one of them, never both. get_company does not accept a company_id or a company name.
+- If it is unclear whether the user has a Lead411 account, try get_company_info first. If Lead411 asks the user to sign in, let them Connect. Use get_company only if they say they have no Lead411 account.
+- If get_company returns signed_in set to true with use_tool, follow it: ask the user, then call the named subscriber tool with the given arguments.
+- For lists of companies, do not loop get_company. Use Lead411 enrich instead.
+
+**When guest enrichment returns a locked quote:**
+If the response has payment_required set to true, the record exists but is locked. Do not call it a failed lookup and do not say no record was found.
+- Share the summary, prices, available_fields, and expires_at from the response.
+- Explain the two ways to get the record:
+  1. A Lead411 subscriber can Connect or add a Lead411 API key to the Lead411 connector, then use get_company_info.
+  2. A paying client that already holds a signed payment value can call get_company again with the same identifier and that value in the payment argument, before expires_at.
+- Only retry with payment if a real signed payment value is actually available, and confirm with the user before that paid call. Never invent, guess, or build a payment value. A chat user without a payment client should use option 1.
+- Each payment value works once. If the response has payment_rejected set to true, call get_company again without payment to get a fresh quote.
+- If the response has found set to false, tell the user no matching company was found.
 
 ## Output format
 
