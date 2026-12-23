@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.2 - 2026-12-23
+
+- README now states what guest enrichment sends, when a record is charged, and how subscribers use their plan instead
+
 ## 2.0.1 - 2026-12-23
 
 - Corrected guest enrichment guidance and inputs for one person or one company without a Lead411 account, including how to explain a locked price quote

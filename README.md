@@ -2,7 +2,13 @@
 
 Lead411 business contact and company intelligence inside Claude: search for leads, enrich company accounts, reveal contact details, and send records to your CRM.
 
-Without a Lead411 account, Claude can enrich a single person or a single company for a per-record price. Lead411 subscribers get the same data through their plan by connecting their Lead411 account.
+## Guest enrichment (no Lead411 account)
+
+Without a Lead411 account, Claude can look up one person (by email or public profile URL) or one company (by website or public profile URL). The person's email, the company's website, or the profile URL you give is sent to Lead411's server.
+
+If Lead411 has the record, it is returned locked, with its price and the fields it would reveal. The record is unlocked only when a payment client you use supplies a signed payment and you confirm. Claude never creates or guesses a payment, and nothing is charged without that step.
+
+Lead411 subscribers can connect their Lead411 account instead and use their plan. On credit-based plans, unlocking contact details may use a credit.
 
 ## Data Sources, Legal Basis & Opt-Out
 
